@@ -10,8 +10,8 @@ one entrypoint per method.
 | `limma_voom` | limma-voom | `filterByExpr` | TMM | moderated t (voom + eBayes) |
 | `wilcoxon` | Wilcoxon rank-sum | `filterByExpr` | TMM log2-CPM | `wilcox.test` per gene |
 
-All methods receive raw counts. The contrast is snf2 vs WT, so positive `logFC`
-means higher in snf2.
+All methods receive raw counts. The contrast is case vs control, so positive `logFC`
+means higher in `case`.
 
 ## Interface
 

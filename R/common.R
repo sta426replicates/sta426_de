@@ -5,7 +5,7 @@
 #                   genes a method did not test have NA pvalue/padj)
 #   de_info.json    method, package, versions, runtime, gene and sample counts
 #
-# logFC is log2(snf2 / WT). padj is Benjamini-Hochberg over the tested genes.
+# logFC is log2(case / control). padj is Benjamini-Hochberg over the tested genes.
 
 suppressPackageStartupMessages({
   library(optparse)
@@ -49,8 +49,8 @@ read_de_inputs <- function(opt) {
   coldata <- read.delim(opt$coldata, colClasses = c(sample = "character", condition = "character"))
   coldata <- coldata[match(colnames(counts), coldata$sample), , drop = FALSE]
   if (anyNA(coldata$sample)) stop("Count columns and coldata samples do not match")
-  if (!all(coldata$condition %in% c("WT", "snf2"))) stop("Unexpected condition labels")
-  coldata$condition <- factor(coldata$condition, levels = c("WT", "snf2"))
+  if (!all(coldata$condition %in% c("control", "case"))) stop("Unexpected condition labels")
+  coldata$condition <- factor(coldata$condition, levels = c("control", "case"))
   rownames(coldata) <- coldata$sample
   if (any(table(coldata$condition) < 1)) stop("Each condition needs at least one sample")
 
