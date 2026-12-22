@@ -13,7 +13,7 @@ inp <- read_de_inputs(opt)
 runtime <- system.time({
   dds <- DESeqDataSetFromMatrix(inp$counts, inp$coldata, design = ~ condition)
   dds <- DESeq(dds, quiet = TRUE)
-  r <- results(dds, contrast = c("condition", "snf2", "WT"), alpha = 0.05)
+  r <- results(dds, contrast = c("condition", "case", "control"), alpha = 0.05)
 })
 
 res <- data.frame(gene = rownames(r), logFC = r$log2FoldChange,

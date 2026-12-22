@@ -3,7 +3,7 @@ message: "If you use this module, please cite it and the underlying methods as b
 title: "sta426_de: DESeq2, edgeR, limma-voom and Wilcoxon DE entrypoints"
 abstract: >-
   Omnibenchmark DE module with one entrypoint per method. Each takes a raw count
-  table and sample sheet for a two-condition comparison (WT vs snf2) and writes
+  table and sample sheet for a two-condition comparison (control vs case) and writes
   per-gene log2 fold changes, p-values and BH-adjusted p-values in a shared format.
 authors:
   - given-names: "FIRSTNAME"
