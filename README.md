@@ -1,6 +1,6 @@
-# sta425_de
+# sta426_de
 
-Omnibenchmark **de** module for the STA425 replicate benchmark: one repository,
+Omnibenchmark **de** module for the STA426 replicate benchmark: one repository,
 one entrypoint per method.
 
 | Entrypoint | Method | Filtering | Normalisation | Test |
@@ -17,8 +17,12 @@ means higher in snf2.
 
 ```
 <entrypoint>.R --sub.counts counts.tsv.gz --sub.coldata coldata.tsv \
-               --output_dir DIR --name ID
+               --output_dir DIR --name ID [--output ID=PATH ...]
 ```
+
+Each output goes to the path given as `--output ID=PATH` (passed by omnibenchmark
+from api 0.8.0), or to its default file name in `--output_dir`. This needs
+`optparse` >= 1.8.2.
 
 | Output | Format |
 |---|---|

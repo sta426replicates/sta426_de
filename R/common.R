@@ -17,6 +17,8 @@ parse_de_args <- function(method) {
     make_option("--sub.counts", dest = "counts", type = "character"),
     make_option("--sub.coldata", dest = "coldata", type = "character"),
     make_option("--output_dir", type = "character"),
+    make_option("--output", type = "character", action = "append",
+                help = "ID=PATH, one per stage output (omnibenchmark api >= 0.8.0)"),
     make_option("--name", type = "character", default = method)
   )))
   for (a in c("counts", "coldata", "output_dir")) {
@@ -24,6 +26,17 @@ parse_de_args <- function(method) {
   }
   dir.create(opt$output_dir, recursive = TRUE, showWarnings = FALSE)
   opt
+}
+
+# Path for output `id`: the one given as --output id=path (api >= 0.8.0), else
+# `file` in --output_dir. `--output` must stay declared: optparse would otherwise
+# read it as an abbreviation of --output_dir.
+output_path <- function(opt, id, file) {
+  hit <- opt$output[startsWith(as.character(opt$output), paste0(id, "="))]
+  if (length(hit) > 1) stop("--output given more than once for ", id)
+  path <- if (length(hit)) substring(hit, nchar(id) + 2) else file.path(opt$output_dir, file)
+  dir.create(dirname(path), recursive = TRUE, showWarnings = FALSE)
+  path
 }
 
 read_de_inputs <- function(opt) {
@@ -52,7 +65,7 @@ write_de_outputs <- function(opt, inputs, res, method, packages, runtime, notes 
   out$logFC <- res$logFC
   out$pvalue <- res$pvalue
   out$padj <- res$padj
-  write.table(out, file.path(opt$output_dir, "de_results.tsv"),
+  write.table(out, output_path(opt, "de.results", "de_results.tsv"),
               sep = "\t", quote = FALSE, row.names = FALSE, na = "NA")
 
   versions <- lapply(setNames(packages, packages), function(p) as.character(packageVersion(p)))
@@ -67,7 +80,7 @@ write_de_outputs <- function(opt, inputs, res, method, packages, runtime, notes 
     n_samples = as.list(table(inputs$coldata$condition)),
     notes = notes
   )
-  write_json(info, file.path(opt$output_dir, "de_info.json"),
+  write_json(info, output_path(opt, "de.info", "de_info.json"),
              auto_unbox = TRUE, pretty = TRUE, null = "null")
   message(sprintf("%s: %d/%d genes tested, %d with padj < 0.05", method,
                   info$n_tested, info$n_genes, sum(out$padj < 0.05, na.rm = TRUE)))
